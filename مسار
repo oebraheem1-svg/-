@@ -49,11 +49,12 @@ class CourseController extends Controller
     private function getCourses(): array
     {
         return [
-            ['id' => 1, 'title' => 'تطوير الويب بـ Laravel', 'instructor' => 'أحمد علي', 'category' => 'web', 'price' => 40],
-            ['id' => 2, 'title' => 'أساسيات HTML و CSS', 'instructor' => 'سارة حسن', 'category' => 'web', 'price' => 25],
-            ['id' => 3, 'title' => 'تصميم UI/UX', 'instructor' => 'ليلى سالم', 'category' => 'design', 'price' => 60],
-            ['id' => 4, 'title' => 'برمجة PHP للمبتدئين', 'instructor' => 'محمد عمر', 'category' => 'web', 'price' => 35],
-            ['id' => 5, 'title' => 'تصميم الشعارات', 'instructor' => 'رنا خالد', 'category' => 'design', 'price' => 55],
+            ['id' => 1, 'title' => 'تطوير الويب باستخدام Laravel', 'instructor' => 'أحمد الخطيب', 'category' => 'web', 'price' => 45],
+            ['id' => 2, 'title' => 'أساسيات HTML و CSS', 'instructor' => 'سارة محمود', 'category' => 'web', 'price' => 20],
+            ['id' => 3, 'title' => 'تصميم واجهات المستخدم UI/UX', 'instructor' => 'ليلى حسن', 'category' => 'design', 'price' => 65],
+            ['id' => 4, 'title' => 'برمجة PHP للمبتدئين', 'instructor' => 'محمد سالم', 'category' => 'web', 'price' => 35],
+            ['id' => 5, 'title' => 'تصميم الجرافيك باستخدام Photoshop', 'instructor' => 'رنا خالد', 'category' => 'design', 'price' => 55],
+            ['id' => 6, 'title' => 'أساسيات JavaScript الحديثة', 'instructor' => 'خالد ناصر', 'category' => 'web', 'price' => 70],
         ];
     }
 
@@ -107,7 +108,7 @@ cat << 'EOF' > resources/views/layouts/app.blade.php
     </main>
 
     <footer class="bg-dark text-white text-center py-3">
-        &copy; {{ date('Y') }} منصة مسار
+        جميع الحقوق محفوظة &copy; {{ date('Y') }} منصة مسار - إعداد: عمر ابراهيم
     </footer>
 
 </body>
@@ -116,11 +117,11 @@ EOF
 
 cat << 'EOF' > resources/views/pages/home.blade.php
 @extends('layouts.app')
-@section('title', 'الرئيسية')
+@section('title', 'الرئيسية - منصة مسار')
 @section('content')
     <div class="p-5 bg-white rounded shadow-sm text-center">
         <h1 class="text-primary">مرحباً بك في منصة مسار</h1>
-        <p class="text-muted">دورات عملية مبسّطة لتعلم البرمجة والتصميم.</p>
+        <p class="text-muted">دورات عملية مبسّطة لتعلم البرمجة والتصميم بأسعار مناسبة.</p>
         <a href="{{ route('courses.index') }}" class="btn btn-primary">تصفح الدورات</a>
     </div>
 @endsection
@@ -128,35 +129,40 @@ EOF
 
 cat << 'EOF' > resources/views/pages/about.blade.php
 @extends('layouts.app')
-@section('title', 'من نحن')
+@section('title', 'من نحن - منصة مسار')
 @section('content')
     <h2>من نحن</h2>
     <p>منصة تعليمية مصغّرة مبنية بإطار Laravel لعرض الدورات التدريبية بدون قاعدة بيانات.</p>
+    <p><strong>إعداد الطالب:</strong> عمر ابراهيم</p>
 @endsection
 EOF
 
 cat << 'EOF' > resources/views/pages/contact.blade.php
 @extends('layouts.app')
-@section('title', 'تواصل معنا')
+@section('title', 'تواصل معنا - منصة مسار')
 @section('content')
-    <h2>تواصل معنا</h2>
-    <p>البريد الإلكتروني: info@masar.test</p>
-    <p>الهاتف: 059-000-0000</p>
+    <div class="card p-4 shadow-sm">
+        <h2 class="text-primary mb-3">تواصل معنا</h2>
+        <p><strong>الاسم:</strong> عمر ابراهيم</p>
+        <p><strong>البريد الإلكتروني:</strong> omarirahim@gamil.com</p>
+        <p><strong>رقم الهاتف:</strong> 12347899323</p>
+    </div>
 @endsection
 EOF
 
 cat << 'EOF' > resources/views/pages/faq.blade.php
 @extends('layouts.app')
-@section('title', 'الأسئلة الشائعة')
+@section('title', 'الأسئلة الشائعة - منصة مسار')
 @section('content')
     <h2>الأسئلة الشائعة</h2>
     <p><strong>هل الدورات مناسبة للمبتدئين؟</strong> نعم، تبدأ من الصفر.</p>
+    <p><strong>كم أسعار الدورات؟</strong> تتراوح الأسعار بين 20$ و 70$.</p>
 @endsection
 EOF
 
 cat << 'EOF' > resources/views/courses/index.blade.php
 @extends('layouts.app')
-@section('title', 'قائمة الدورات')
+@section('title', 'قائمة الدورات - منصة مسار')
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2>الدورات</h2>
